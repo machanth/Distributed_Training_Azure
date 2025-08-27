@@ -11,10 +11,10 @@ from torch.utils.data.distributed import DistributedSampler
 from torchvision import datasets, transforms
 from torch.nn.parallel import DistributedDataParallel as DDP
 
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 import os
 
-load_dotenv()
+# load_dotenv()
 
 subscription_id = os.getenv("SUBSCRIPTION_ID")
 resource_group = os.getenv("RESOURCE_GROUP")

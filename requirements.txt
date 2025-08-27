@@ -5,3 +5,4 @@ azure-ai-ml
 azure-identity
 python-dotenv
 scikit-learn
+python-dotenv

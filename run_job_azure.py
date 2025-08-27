@@ -3,10 +3,10 @@ from azure.identity import DefaultAzureCredential
 from azure.ai.ml import MLClient, command, Input, Output
 from azure.ai.ml.entities import JobResourceConfiguration, Model
 
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 import os
 
-load_dotenv()
+# load_dotenv()
 
 subscription_id = os.getenv("SUBSCRIPTION_ID")
 resource_group = os.getenv("RESOURCE_GROUP")

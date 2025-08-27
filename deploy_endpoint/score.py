@@ -7,10 +7,10 @@ from torchvision import transforms
 from PIL import Image
 import base64  # for handling base64-encoded images
 
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 import os
 
-load_dotenv()
+# load_dotenv()
 
 subscription_id = os.getenv("SUBSCRIPTION_ID")
 resource_group = os.getenv("RESOURCE_GROUP")
