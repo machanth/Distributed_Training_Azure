@@ -1,0 +1,46 @@
+# Ignore Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# Ignore virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Ignore Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore data
+data/
+
+# Ignore Azure/ML artifacts
+azureml_logs/
+aml_logs/
+outputs/
+logs/
+
+# Ignore environment files
+.env
+*.env
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE/editor configs
+.vscode/
+.idea/
+
+# Ignore build/dist artifacts
+build/
+dist/
+*.egg-info/
+
+# Don’t ignore GitHub workflows
+!.github/
+!.github/workflows/

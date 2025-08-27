@@ -1,0 +1,69 @@
+name: AzureML CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-train-deploy-test:
+    runs-on: ubuntu-latest
+
+    env:
+      SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      RESOURCE_GROUP: ${{ secrets.AZURE_RESOURCE_GROUP }}
+      WORKSPACE_NAME: ${{ secrets.AZURE_WORKSPACE_NAME }}
+      TRAIN_COMPUTE_NAME: ${{ secrets.TRAIN_COMPUTE_NAME }}
+      TEST_COMPUTE_NAME: ${{ secrets.TEST_COMPUTE_NAME }}
+      MODEL_NAME: ${{ secrets.MODEL_NAME }}
+      DEPLOYMENT_NAME: ${{ secrets.DEPLOYMENT_NAME }}
+      ENDPOINT_NAME: ${{ secrets.ENDPOINT_NAME }}
+      MODEL_FILE: ${{ secrets.MODEL_FILE }}
+      TEST_DATA_DIR: ${{ secrets.TEST_DATA_DIR }}
+      TRAIN_VM_SIZE: ${{ secrets.TRAIN_VM_SIZE }}
+      TRAIN_MIN_NODES: ${{ secrets.TRAIN_MIN_NODES }}
+      TEST_VM_SIZE: ${{ secrets.TEST_VM_SIZE }}
+      TEST_MIN_NODES: ${{ secrets.TEST_MIN_NODES }}
+      TEST_MAX_NODES: ${{ secrets.TEST_MAX_NODES }}
+      ENDPOINT_REGION: ${{ secrets.ENDPOINT_REGION }}
+      TRAIN_MAX_NODES: ${{ secrets.TRAIN_MAX_NODES }}
+      TEST_ENVIRONMENT: ${{ secrets.TEST_ENVIRONMENT }}
+      BATCH_SIZE: ${{ secrets.BATCH_SIZE }}
+      EPOCHS: ${{ secrets.EPOCHS }}
+      LR: ${{ secrets.LR }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install azure-ai-ml azure-identity python-dotenv torch torchvision scikit-learn requests
+
+      - name: Authenticate with Azure
+        uses: azure/login@v1
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+
+      - name: Create/Update Compute
+        run: python create_compute.py
+
+      - name: Run Training Job & Register Model
+        run: python run_job_azure.py
+
+      - name: Deploy Model Endpoint
+        run: python deploy_endpoint/deploy_endpoint.py
+
+      - name: Test Deployed Endpoint
+        run: python testing_endpoint.py
