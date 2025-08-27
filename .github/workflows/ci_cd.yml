@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
-      RESOURCE_GROUP: ${{ secrets.AZURE_RESOURCE_GROUP }}
-      WORKSPACE_NAME: ${{ secrets.AZURE_WORKSPACE_NAME }}
+      SUBSCRIPTION_ID: ${{ secrets.SUBSCRIPTION_ID }}
+      RESOURCE_GROUP: ${{ secrets.RESOURCE_GROUP }}
+      WORKSPACE_NAME: ${{ secrets.WORKSPACE_NAME }}
       TRAIN_COMPUTE_NAME: ${{ secrets.TRAIN_COMPUTE_NAME }}
       TEST_COMPUTE_NAME: ${{ secrets.TEST_COMPUTE_NAME }}
       MODEL_NAME: ${{ secrets.MODEL_NAME }}
