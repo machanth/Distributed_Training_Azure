@@ -163,7 +163,7 @@ def main(data_dir: str):
     if dist.get_rank() == 0:
         output_dir = args.output_dir
         os.makedirs(output_dir, exist_ok=True)
-        model_path = os.path.join(output_dir, model_file)
+        model_path = os.path.join(output_dir, args.model_file)
         torch.save(model.module.state_dict(), model_path)
         mlflow.log_artifact(model_path)
         print(f"Model saved to {model_path}")
@@ -176,6 +176,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--data_dir", type=str, default="/mnt/inputs/data")
     parser.add_argument("--output_dir", type=str, default="outputs")
+    parser.add_argument("--model_file", type=str, default=os.getenv("MODEL_FILE", "satellite_cnn_ddp.pth"))
     args = parser.parse_args()
 
     main(args.data_dir)

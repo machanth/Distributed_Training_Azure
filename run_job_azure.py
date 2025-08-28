@@ -25,6 +25,7 @@ test_max_nodes = int(os.getenv("TEST_MAX_NODES", 1))
 model_name = os.getenv("MODEL_NAME")
 endpoint_name = os.getenv("ENDPOINT_NAME")
 deployment_name = os.getenv("DEPLOYMENT_NAME")
+model_file = os.getenv("MODEL_FILE")
 
 ml_client = MLClient(
     DefaultAzureCredential(),
@@ -55,6 +56,9 @@ job = command(
     resources=JobResourceConfiguration(instance_count=2),
     experiment_name="satellite_ddp_experiment",
     display_name=model_name,
+    environment_variables={
+        "MODEL_FILE": os.getenv("MODEL_FILE", "satellite_cnn_ddp.pth")
+    }
 )
 
 returned_job = ml_client.jobs.create_or_update(job)
