@@ -53,7 +53,7 @@ deployment = ManagedOnlineDeployment(
     name=deployment_name,
     endpoint_name=endpoint_name,
     model=model_id,
-    code_configuration=CodeConfiguration(code="./", scoring_script="score.py"),
+    code_configuration=CodeConfiguration(code="./deploy_endpoint", scoring_script="score.py"),
     environment=test_environment,
     instance_type=test_vm_size,
     instance_count=1,
