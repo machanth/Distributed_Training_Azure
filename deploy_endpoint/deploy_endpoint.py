@@ -48,6 +48,7 @@ print(f"Created endpoint: {endpoint_name}")
 latest_model = ml_client.models.list(name=model_name)
 latest_version = max(int(m.version) for m in latest_model)
 model_id = f"{model_name}:{latest_version}"
+print(f"Using model: {model_id}")
 
 deployment = ManagedOnlineDeployment(
     name=deployment_name,

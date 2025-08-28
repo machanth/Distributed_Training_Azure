@@ -55,9 +55,18 @@ class CNN(nn.Module):
 def init():
     global model, transform, class_names
 
-    # Azure automatically sets AZUREML_MODEL_DIR
-    model_dir = os.getenv("AZUREML_MODEL_DIR", "/var/azureml-app/azureml-models/satellite_cnn/1")
-    model_path = os.path.join(model_dir, "model_dir", model_file)
+    model_name = os.getenv("MODEL_NAME", "satellite_cnn")
+    model_dir = os.getenv("AZUREML_MODEL_DIR", f"/var/azureml-app/azureml-models/{model_name}/1")
+    model_subdir = os.path.join(model_dir, "model_dir")
+
+    model_file = os.getenv("MODEL_FILE")
+    if model_file and os.path.exists(os.path.join(model_subdir, model_file)):
+        model_path = os.path.join(model_subdir, model_file)
+    else:
+        model_files = [f for f in os.listdir(model_subdir) if f.endswith(".pth")]
+        if not model_files:
+            raise RuntimeError(f"No .pth model file found in {model_subdir}")
+        model_path = os.path.join(model_subdir, model_files[0])
 
     model = CNN(num_classes=4)
     model.load_state_dict(torch.load(model_path, map_location=torch.device("cpu")))
