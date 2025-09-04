@@ -77,7 +77,7 @@ def init():
         transforms.ToTensor(),
     ])
 
-    # Your label order
+    # Your label order fake comment
     class_names = ["cloudy", "desert", "green_area", "water"]
 
 
