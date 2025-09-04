@@ -22,7 +22,7 @@ ml_client = MLClient(
     resource_group,
     workspace,
 )
-
+ 
 cpu_cluster = AmlCompute(
     name=train_compute,
     type="amlcompute",
@@ -31,6 +31,6 @@ cpu_cluster = AmlCompute(
     max_instances=train_max_nodes,
     idle_time_before_scale_down=120,
 )
-
+# update computer cluster
 ml_client.compute.begin_create_or_update(cpu_cluster).result()
 print(f"Compute cluster created/updated: {train_compute}")
